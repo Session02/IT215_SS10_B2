@@ -3,6 +3,13 @@ from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 
 def create_pro(db: Session, product: ProductCreate):
+    existing_sku = db.query(ProductModel).filter(ProductModel.sku == product.sku).first()
+    if existing_sku:
+        raise HTTPException (
+            status_code= status.HTTP_400_BAD_REQUEST,
+            detail= "SKU ĐÃ TỒN TẠI!"
+        )
+
     try:
         new_product = ProductModel(
             sku= product.sku,
